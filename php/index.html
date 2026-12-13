@@ -1,0 +1,312 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHP Study Hub v2 — Server-side CIAB</title><style>
+:root{--bg:#08111f;--panel:#101f34;--panel2:#0d1b2e;--text:#eaf2ff;--muted:#9bb0c9;--brand:#70e1c4;--accent:#8ca9ff;--warn:#ffd166;--bad:#ff7f8a;--line:#243a5a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% -10%,#1d3765,#08111f 45%);color:var(--text);font:16px/1.65 system-ui,Segoe UI,Arial,sans-serif}
+a{color:#8ca9ff}.layout{display:grid;grid-template-columns:286px 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:22px 16px;background:#0a1527e6;border-right:1px solid var(--line);overflow:auto}
+.brand{font-weight:900;font-size:21px}.brand span{color:var(--brand)}.sub{color:var(--muted);font-size:13px;margin:4px 0 18px}
+.nav{display:grid;gap:6px}.nav a{padding:9px 11px;border-radius:11px;color:#c4d2e6;font-size:14px;text-decoration:none}.nav a:hover,.nav a.on{background:#1b3555;color:#fff}
+.nav .sc{float:right;color:var(--brand);font-weight:700;font-size:12px}
+.pbox{margin-top:20px;padding:13px;border:1px solid var(--line);background:#0d1a2c;border-radius:15px;font-size:13px}
+.bar{height:8px;border-radius:8px;background:#203653;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));transition:.3s}
+.main{max-width:1060px;width:100%;margin:auto;padding:30px 34px 90px}
+.hero{padding:26px;border:1px solid var(--line);background:linear-gradient(135deg,#132949,#101b2d);border-radius:22px;margin-bottom:22px}
+.eyebrow{color:var(--brand);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(28px,4.5vw,50px);line-height:1.06;margin:10px 0}.hero p{color:#c3d2e6;max-width:840px}
+.btn{padding:10px 15px;border-radius:12px;background:var(--brand);color:#082019;font-weight:800;border:0;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:#1c3354;color:#eaf2ff}.btn.warn{background:var(--warn);color:#2c2000}
+section.topic{scroll-margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin:20px 0}
+section.topic h2{margin:0 0 6px;font-size:26px}section.topic h3{margin:22px 0 6px;color:#bcd}
+pre{background:#050a12;border:1px solid #29415d;border-radius:13px;padding:14px 16px;overflow:auto}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#c8ffd9}code.inl{background:#1b2f4d;padding:1px 6px;border-radius:6px;color:#eaf2ff}
+.callout{border-left:4px solid var(--warn);background:#2c2819;color:#f8e9ba;padding:12px 15px;border-radius:0 12px 12px 0;margin:14px 0}
+.ok{border-left-color:var(--brand);background:#0f2f28;color:#c9ffe9}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border:1px solid var(--line);padding:9px 11px;text-align:left}th{background:#16283f}
+.task{display:flex;gap:10px;margin:8px 0;color:#c6d5e8}.task input{accent-color:var(--brand);margin-top:6px}
+.quizbox{border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:18px;margin-top:20px}
+.quizbox h3{margin-top:0;color:var(--brand)}
+.q{padding:13px;border:1px solid #22385a;border-radius:12px;margin:11px 0;background:#0a1626}
+.q p{margin:0 0 8px}.q label{display:block;margin:6px 0;color:#c8d6e8;cursor:pointer}
+.q .exp{display:none;margin-top:9px;font-size:14px;color:#b9c9dd;border-top:1px solid #ffffff14;padding-top:8px}
+.q.good{border-color:var(--brand)}.q.badq{border-color:var(--bad)}
+.q.showexp .exp{display:block}.exp b.c{color:var(--brand)}
+.score{font-weight:800}.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0c1a2c;color:#fff;margin-bottom:8px}
+.tag{font-size:12px;border-radius:999px;padding:4px 10px;background:#203b5a;color:#cfe3ff}
+.tag.hot{background:#503b23;color:var(--warn)}
+.footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+@media(max-width:860px){.layout{display:block}.sidebar{position:relative;height:auto;border-right:0}.nav{display:flex;overflow:auto}.nav a{white-space:nowrap}.main{padding:18px 14px 70px}}
+@media print{.sidebar,.quizbox button{display:none}}
+</style></head><body><div class="layout">
+<aside class="sidebar"><div class="brand">PHP <span>Study Hub</span></div><div class="sub">Server-side · CIAB WEB-232<br>Examen PHP · 16.12, 09:00</div>
+<input class="search" placeholder="Caută în teme..."><nav class="nav"><a href="#t1">1 · Fundamente PHP<span class="sc" data-best="t1_quiz"></span></a><a href="#t2">2 · Instrucțiuni<span class="sc" data-best="t2_quiz"></span></a><a href="#t3">3 · Funcții<span class="sc" data-best="t3_quiz"></span></a><a href="#t4">4 · Fișiere și directoare<span class="sc" data-best="t4_quiz"></span></a><a href="#t5">5 · Formulare<span class="sc" data-best="t5_quiz"></span></a><a href="#t6">6 · Baze de date și PDO<span class="sc" data-best="t6_quiz"></span></a><a href="#t7">7 · Sesiuni și cookie<span class="sc" data-best="t7_quiz"></span></a><a href="#t8">8 · Securitate<span class="sc" data-best="t8_quiz"></span></a><a href="#final">Simulare examen<span class="sc" data-best="final"></span></a><a href="#final">Simulare examen</a></nav>
+<div class="pbox"><b>Progres sarcini</b> <span data-taskcount>0/0</span><div class="bar"><i></i></div></div></aside>
+<main class="main"><div class="hero"><div class="eyebrow">Curs Moodle reconstrucția completă · v2</div><h1>PHP server-side, cap-coadă.</h1><p>Conținutul complet al cursului de PHP, reconstruit din materialele reale Moodle: fundamente, instrucțiuni, funcții, fișiere, formulare, PDO cu CRUD pe baza p2341, sesiuni/cookie și securitatea (cele 6 vulnerabilități CatalogLab). Fără umplutură: fiecare temă se încheie cu sarcini practice și test de verificare punctat automat.</p>
+<p class="callout">Fiecare temă: explicație completă din materialele de curs → cod care rulează → sarcini practice → <b>test de verificare cu punctaj și explicații</b>. Bifează sarcinile și obține scor maxim la fiecare test înainte de simularea finală.</p></div>
+<section class="topic" id="t1"><h2>1. Fundamente: cum rulează PHP</h2><p><span class="tag hot">Baza examenului</span> Client–server, sintaxă, variabile, tipuri, operatori. (Materiale: Introducere în PHP, Limbaje de programare pentru server.)</p>
+<h3>Modelul client–server (de ce contează la examen)</h3>
+<p>Browserul (<b>clientul</b>) trimite o cerere <b>HTTP</b> (de ex. <code class="inl">GET /index.php</code>). Serverul web (Apache în XAMPP) observă extensia <code class="inl">.php</code>, rulează <b>interpretorul PHP</b>, care poate interoga baza de date și generează <b>HTML</b>. Răspunsul HTTP conține doar HTML/CSS/JS — codul PHP <b>nu ajunge niciodată la browser</b>. De aceea „View Source" pe o pagină PHP arată HTML, nu cod sursă. Pe local: XAMPP (<code class="inl">http://localhost/proiect/</code>, folder <code class="inl">htdocs</code>) sau serverul intern: <code class="inl">php -S localhost:8000</code>.</p>
+<pre>&lt;?php
+$nume = "Dmitri";
+$varsta = 19;
+echo "Salut, $nume! Ai " . $varsta . " ani&lt;br&gt;";
+echo $varsta * 2 + 1;   // 39
+?&gt;</pre>
+<h3>Sintaxă și reguli de bază</h3>
+<table><tr><th>Regulă</th><th>Detaliu</th></tr>
+<tr><td>Bloc PHP</td><td><code class="inl">&lt;?php ... ?&gt;</code> — fără eticheta de închidere la fișiere doar-PHP (evită spațiile accidentale înainte de headere)</td></tr>
+<tr><td>Terminator</td><td><code class="inl">;</code> la sfârșitul fiecărei instrucțiuni</td></tr>
+<tr><td>Variabile</td><td>încep obligatoriu cu <code class="inl">$</code>; sunt <b>case-sensitive</b> (<code class="inl">$Nume</code> ≠ <code class="inl">$nume</code>)</td></tr>
+<tr><td>Concatenare</td><td>operatorul <code class="inl">.</code> (punct), <b>nu</b> <code class="inl">+</code></td></tr>
+<tr><td>Comentarii</td><td><code class="inl">//</code> și <code class="inl">#</code> pe linie; <code class="inl">/* ... */</code> pe bloc</td></tr>
+<tr><td>Șiruri text</td><td>ghilimele duble <code class="inl">"Salut $nume"</code> = interpolare automată; simple <code class="inl">'Salut $nume'</code> = text literal</td></tr></table>
+<h3>Tipuri de date și operatori</h3>
+<p>PHP este dinamic: tipul vine din valoare. Tipuri principale: <code class="inl">int</code>, <code class="inl">float</code>, <code class="inl">string</code>, <code class="inl">bool</code>, <code class="inl">array</code>, <code class="inl">null</code>. Verificare: <code class="inl">is_int()</code>, <code class="inl">is_string()</code>, <code class="inl">is_array()</code> etc. Operatori: aritmetici <code class="inl">+ - * / % **</code>; comparație <code class="inl">== != &lt; &gt; &lt;= &gt;=</code> și <b>stricți</b> <code class="inl">=== !==</code> (valoare <b>și</b> tip: <code class="inl">"5" === 5</code> este <code class="inl">false</code>); logici <code class="inl">&amp;&amp; || !</code>; atribuire compusă <code class="inl">+= -= .=</code>. Constante: <code class="inl">define('MAX', 100);</code> (fără <code class="inl">$</code>). Pentru depanare: <code class="inl">var_dump($x)</code> arată tipul și valoarea.</p>
+<div class="callout">Capcană clasică: <code>+</code> pe șiruri adună numeric, <code>.</code> lipește text. <code>"Pt " . 2 + 3</code> nu înseamnă ce crezi — pune paranteze: <code>"Pt " . (2 + 3)</code>.</div>
+<h3>Sarcini practice</h3><label class="task"><input type="checkbox" class="task"> Pornește XAMPP sau php -S și afișează „Salut, Nume!” cu variabile, din 2 moduri (concat + interpolare).</label><label class="task"><input type="checkbox" class="task"> Scrie un script care declară câte un exemplu din fiecare tip și le verifică cu var_dump + is_*.</label><label class="task"><input type="checkbox" class="task"> Compară == și === pe perechi ("5", 5), (0, false), ("", null) și notează rezultatele.</label>
+<div class="quizbox"><h3>Test de verificare — <span data-best="t1_quiz"></span></h3><div id="t1_quiz"></div></div></section><section class="topic" id="t2"><h2>2. Instrucțiuni decizionale și ciclice</h2><p><span class="tag">Logica programelor</span> if/else, switch, for, while, do-while, foreach. (Materiale: Instrucțiuni Ciclice în PHP.)</p>
+<h3>Decizii: if / elseif / else și switch</h3>
+<pre>&lt;?php
+$nota = 7;
+if ($nota &gt;= 9)      echo "Excelent";
+elseif ($nota &gt;= 5)  echo "Promovat";
+else                 echo "Respins";
+
+// switch: fără break cade în ramura următoare (fall-through)!
+switch ($nota) {
+  case 10: echo "Perfect"; break;
+  case 9:  echo "Excelent"; break;
+  default: echo "Altele";
+}</pre>
+<h3>Cicluri</h3>
+<table><tr><th>Ciclu</th><th>Când îl folosești</th><th>Structură</th></tr>
+<tr><td><code class="inl">for</code></td><td>cunoști numărul de pași</td><td><code class="inl">for ($i=1; $i&lt;=10; $i++) { ... }</code></td></tr>
+<tr><td><code class="inl">while</code></td><td>condiție verificată înainte; poate rula de 0 ori</td><td><code class="inl">while ($cond) { ... }</code></td></tr>
+<tr><td><code class="inl">do-while</code></td><td>corpul rulează obligatoriu măcar o dată</td><td><code class="inl">do { ... } while ($cond);</code></td></tr>
+<tr><td><code class="inl">foreach</code></td><td>parcurgerea array-urilor (cazul 90%)</td><td><code class="inl">foreach ($arr as $k =&gt; $v) { echo "$k: $v"; }</code></td></tr></table>
+<p><code class="inl">break</code> iese din ciclu/switch; <code class="inl">continue</code> sare peste restul iterației curente. Sintaxa alternativă (utilă în template-uri HTML): <code class="inl">&lt;?php if ($x): ?&gt; ... &lt;?php endif; ?&gt;</code>.</p>
+<pre>// Exemplu complet și corect: ecuația de gradul II (cu ramura delta &lt; 0!)
+$a = 2; $b = -96; $c = 672;
+$delta = $b*$b - 4*$a*$c;
+if ($delta &gt; 0) {
+  $x1 = (-$b + sqrt($delta)) / (2*$a);
+  $x2 = (-$b - sqrt($delta)) / (2*$a);
+  echo "x1=$x1, x2=$x2";
+} elseif ($delta == 0) {
+  echo "x=" . (-$b / (2*$a));
+} else {
+  echo "Nicio soluție reală";
+}</pre>
+<div class="callout">Cea mai frecventă greșeală la laborator: uiți ramura <code>delta &lt; 0</code> sau <code>break</code> la switch. Verifică întotdeauna toate cazurile-limită.</div>
+<h3>Sarcini practice</h3><label class="task"><input type="checkbox" class="task"> Rescrie ecuația de gradul II cu toate cele 3 ramuri și testeaz-o cu valori pentru fiecare caz.</label><label class="task"><input type="checkbox" class="task"> Afișează tabla înmulțirii pentru 1..10 folosind for + tabele HTML.</label><label class="task"><input type="checkbox" class="task"> Scrie un ciclu while care numără câte numere pare sunt între 1 și 100 (cu continue).</label>
+<div class="quizbox"><h3>Test de verificare — <span data-best="t2_quiz"></span></h3><div id="t2_quiz"></div></div></section><section class="topic" id="t3"><h2>3. Funcții: reutilizare și cod curat</h2><p><span class="tag">Structurarea codului</span> Definire, parametri, return, scope, funcții anonime. (Materiale: Funcții în PHP.)</p>
+<h3>Anatomia unei funcții</h3>
+<pre>&lt;?php
+function salut($nume, $limbaj = "ro") {   // parametru cu valoare implicită
+    return "Salut, $nume!";
+}
+echo salut("Ana");            // Salut, Ana!
+echo salut("Ana", "ro");      // Salut, Ana!
+
+function e($text) {           // helper de escaping — îl vei folosi la fiecare afișare
+    return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8');
+}</pre>
+<ul>
+<li><b><code class="inl">return</code> vs <code class="inl">echo</code>:</b> funcția <b>returnează</b> valoare care poate fi folosită de apelant; <code class="inl">echo</code> doar afișează. O funcție fără <code class="inl">return</code> returnează implicit <code class="inl">null</code>.</li>
+<li><b>Scope:</b> variabilele create în funcție sunt <b>locale</b>. Pentru a citi o variabilă globală: <code class="inl">global $x;</code> sau <code class="inl">$GLOBALS['x']</code> — de evitat în cod serios.</li>
+<li><b>Tipuri declarate (PHP 7+):</b> <code class="inl">function suma(int $a, int $b): int { return $a+$b; }</code>.</li>
+<li><b>Funcții anonime (closure):</b> <code class="inl">$patrat = function($x) use ($k) { return $x*$x*$k; };</code> — variabila externă se importă cu <code class="inl">use</code>. Se folosesc în <code class="inl">array_filter</code>, <code class="inl">array_map</code>, sortări.</li>
+<li><b>Built-in utile la examen:</b> <code class="inl">strlen</code>/<code class="inl">mb_strlen</code> (diacritice!), <code class="inl">count</code>, <code class="inl">trim</code>, <code class="inl">strtolower/strtoupper</code> (+ variante <code class="inl">mb_</code>), <code class="inl">explode/implode</code>, <code class="inl">date('d.m.Y')</code>, <code class="inl">intval/floatval/is_numeric</code>, <code class="inl">array_sum/min/max</code>.</li>
+</ul>
+<div class="callout">Regula de aur a proiectelor tale bune: separă <b>validarea</b>, <b>accesul la date</b> și <b>afișarea</b> în funcții diferite (validateProduct(), getProduct(), e()). La examen poți explica exact acest flux.</div>
+<h3>Sarcini practice</h3><label class="task"><input type="checkbox" class="task"> Scrie funcția e() de escaping și folosește-o pe date din formular/DB.</label><label class="task"><input type="checkbox" class="task"> Scrie o funcție cu parametru implicit și apelare cu 1 și cu 2 argumente.</label><label class="task"><input type="checkbox" class="task"> Folosește array_filter cu o funcție anonimă pentru a păstra doar prețurile > 100.</label>
+<div class="quizbox"><h3>Test de verificare — <span data-best="t3_quiz"></span></h3><div id="t3_quiz"></div></div></section><section class="topic" id="t4"><h2>4. Lucrul cu fișierele și directoarele</h2><p><span class="tag">I/O + upload</span> Citire/scriere, directoare, upload securizat. (Materiale: Lucrul cu fișierele și directoarele în PHP.)</p>
+<h3>Citire și scriere</h3>
+<pre>&lt;?php
+$cela = __DIR__ . '/date.txt';        // cale absolută sigură, indiferent de cwd
+file_put_contents($cale, "Linia 1
+", FILE_APPEND);   // scriere rapidă
+$continut = file_get_contents($cale);                 // citire integrală
+foreach (file($cale) as $linie) { echo htmlspecialchars($linie); }
+
+// varianta manuală, pas cu pas:
+$f = fopen($cale, 'a');               // r, w, a, x, r+, w+, a+ ...
+fwrite($f, "text nou
+");
+fclose($f);
+
+// verificări înainte de orice operație:
+if (is_file($cale) &amp;&amp; is_readable($cale)) { /* ... */ }</pre>
+<table><tr><th>Mod fopen</th><th>Efect</th></tr>
+<tr><td><code class="inl">r</code></td><td>doar citire; eroare dacă fișierul nu există</td></tr>
+<tr><td><code class="inl">w</code></td><td>scriere; <b>șterge</b> conținutul existent; creează dacă lipsește</td></tr>
+<tr><td><code class="inl">a</code></td><td>append la final; creează dacă lipsește</td></tr>
+<tr><td><code class="inl">x</code></td><td>scriere exclusivă; eroare dacă există deja</td></tr></table>
+<h3>Directoare</h3>
+<pre>mkdir(__DIR__ . '/uploads', 0775, true); // true = recursiv (creează și părinții)
+$intrari = scandir(__DIR__ . '/uploads'); // array cu . și ..
+if (file_exists($cale)) unlink($cale);    // șterge FIȘIER
+rmdir($dir);                               // șterge director GOL</pre>
+<h3>Upload de fișiere — varianta sigură (din ghidul de securitate)</h3>
+<pre>$f = $_FILES['poza'] ?? null;
+if (!$f || $f['error'] !== UPLOAD_ERR_OK) { /* eroare */ }
+$ext = strtolower(pathinfo($f['name'], PATHINFO_EXTENSION));
+if (!in_array($ext, ['jpg','png','webp'], true)) { /* respinge */ }
+$numeNou = bin2hex(random_bytes(16)) . '.' . $ext;   // NU folosi numele trimis de utilizator!
+move_uploaded_file($f['tmp_name'], __DIR__ . '/uploads/' . $numeNou);</pre>
+<div class="callout">Nu crede niciodată <code>$_FILES[...]['type']</code> sau extensia trimisă: un fișier „photo.jpg" poate fi cod PHP. Verifică eroarea, limitează dimensiunea/extensiile, generează nume nou aleator.</div>
+<h3>Sarcini practice</h3><label class="task"><input type="checkbox" class="task"> Creează un jurnal: script care adaugă o linie timestamp în jurnal.txt la fiecare rulare (FILE_APPEND).</label><label class="task"><input type="checkbox" class="task"> Afișează conținutul unui director cu scandir + is_dir pentru a marca folderele.</label><label class="task"><input type="checkbox" class="task"> Implementează upload de imagine cu validările de mai sus și test cu un .php redenumit .jpg (trebuie respins).</label>
+<div class="quizbox"><h3>Test de verificare — <span data-best="t4_quiz"></span></h3><div id="t4_quiz"></div></div></section><section class="topic" id="t5"><h2>5. Formulare: GET, POST, validare server-side</h2><p><span class="tag hot">La fiecare laborator</span> Date din browser în PHP, în siguranță. (Materiale: Utilizarea formularelor, Preluarea datelor din formulare.)</p>
+<h3>Anatomia unui formular</h3>
+<pre>&lt;form action="procesare.php" method="post"&gt;
+  Nume: &lt;input type="text" name="nume" value="&lt;?= e($nume ?? '') ?&gt;"&gt;&lt;br&gt;
+  Email: &lt;input type="email" name="email"&gt;&lt;br&gt;
+  &lt;input type="checkbox" name="taguri[]" value="php"&gt; PHP
+  &lt;input type="checkbox" name="taguri[]" value="web"&gt; Web&lt;br&gt;
+  &lt;input type="submit" value="Trimite"&gt;
+&lt;/form&gt;</pre>
+<p>Atributul <code class="inl">name</code> e cheia de acces în PHP. Câmpurile multiple share-uiesc numele cu <code class="inl">[]</code> → ajung ca array în <code class="inl">$_POST['taguri']</code>. Pentru fișiere: <code class="inl">enctype="multipart/form-data"</code>.</p>
+<table><tr><th></th><th>GET</th><th>POST</th></tr>
+<tr><td>Datele</td><td>în URL: <code class="inl">?nume=Ana&amp;email=a@x.md</code></td><td>în corpul cererii</td></tr>
+<tr><td>PHP citește</td><td><code class="inl">$_GET</code></td><td><code class="inl">$_POST</code></td></tr>
+<tr><td>Folosește pentru</td><td>căutare, filtre, paginare, linkuri partajabile</td><td>date sensibile, creare/modificare (mutații)</td></tr></table>
+<h3>Validarea — întotdeauna pe server</h3>
+<pre>$nume  = trim($_POST['nume'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$erori = [];
+if ($nume === '') $erori['nume'] = 'Numele este obligatoriu';
+if (mb_strlen($nume) &gt; 100) $erori['nume'] = 'Prea lung';
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erori['email'] = 'Email invalid';
+// ... abia dacă empty($erori) salvezi datele, apoi redirect (PRG)</pre>
+<div class="callout">Exemplul vulnerabil din suportul de curs face <code>echo $_GET['nume']</code> direct — asta e <b>XSS reflected</b>. Corect: validezi intrarea <b>și</b> escapezi la afișare cu <code>htmlspecialchars(..., ENT_QUOTES, 'UTF-8')</code>. Verificarea doar în browser (JS / <code>required</code>) se ocolește ușor — validarea reală e pe server.</div>
+<p><b>Pattern PRG</b> (Post → Redirect → Get): după un POST reușit, faci <code class="inl">header('Location: pagina.php')</code>. Astfel, refresh-ul nu retrimite formularul. Erorile/mesajele între pagini se trec prin <b>sesiune (flash)</b>.</p>
+<h3>Sarcini practice</h3><label class="task"><input type="checkbox" class="task"> Formular de contact cu validare server-side completă: câmpuri reafișate + erori per câmp.</label><label class="task"><input type="checkbox" class="task"> Implementează PRG: POST reușit → redirect → mesaj flash „Salvat!” afișat o singură dată.</label><label class="task"><input type="checkbox" class="task"> Formular cu checkbox-uri multiple (name="taguri[]") și listare a selecțiilor.</label>
+<div class="quizbox"><h3>Test de verificare — <span data-best="t5_quiz"></span></h3><div id="t5_quiz"></div></div></section><section class="topic" id="t6"><h2>6. Baze de date în aplicații web — PDO și CRUD</h2><p><span class="tag hot">Inima examenului practic</span> SQL, MySQL, PDO, prepared statements. (Materiale: Baze de date în aplicații web, Ghid_PDO_Elevi — baza p2341, CRUD elevi.)</p>
+<h3>Concepte rapide</h3>
+<p>Baza de date (MySQL/MariaDB) păstrează datele structurat în <b>tabele</b> (coloane = câmpuri, linii = înregistrări). Limbajul interogărilor: <b>SQL</b>. Operații de bază:</p>
+<table><tr><th>Comandă</th><th>Rol</th></tr>
+<tr><td><code class="inl">CREATE TABLE</code></td><td>creează tabela (ex. <code class="inl">elevi(id INT AUTO_INCREMENT PK, nume VARCHAR(60), prenume VARCHAR(60), email VARCHAR(120) UNIQUE)</code>)</td></tr>
+<tr><td><code class="inl">INSERT INTO ... VALUES</code></td><td>adaugă înregistrare (CREATE în CRUD)</td></tr>
+<tr><td><code class="inl">SELECT ... FROM ... WHERE ...</code></td><td>citește (READ)</td></tr>
+<tr><td><code class="inl">UPDATE ... SET ... WHERE ...</code></td><td>modifică (UPDATE)</td></tr>
+<tr><td><code class="inl">DELETE FROM ... WHERE ...</code></td><td>șterge (DELETE) — <b>mereu</b> cu WHERE pe ID verificat</td></tr></table>
+<p>Administrare din browser: <b>phpMyAdmin</b> (http://localhost/phpmyadmin). Tipuri frecvente: <code class="inl">INT</code>, <code class="inl">VARCHAR(n)</code> (lungime variabilă), <code class="inl">TEXT</code>, <code class="inl">DECIMAL(10,2)</code> pentru bani, <code class="inl">DATE</code>, <code class="inl">AUTO_INCREMENT</code> pentru PK.</p>
+<h3>PDO — conexiunea corectă, o singură dată</h3>
+<pre>&lt;?php
+// conexiune.php
+$dsn = 'mysql:host=localhost;dbname=p2341;charset=utf8mb4';
+$pdo = new PDO($dsn, 'root', '', [
+    PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,   // erori ca excepții, nu false tăcut
+    PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
+]);</pre>
+<h3>CRUD cu prepared statements (codul din ghidul de laborator)</h3>
+<pre>// CREATE — adauga.php (datele vin din $_POST, validate înainte!)
+$stmt = $pdo-&gt;prepare('INSERT INTO elevi (nume, prenume, email) VALUES (:nume, :prenume, :email)');
+$stmt-&gt;execute(['nume' =&gt; $nume, 'prenume' =&gt; $prenume, 'email' =&gt; $email]);
+$idNou = $pdo-&gt;lastInsertId();
+
+// READ — index.php
+$elevi = $pdo-&gt;query('SELECT id, nume, prenume, email FROM elevi ORDER BY nume')-&gt;fetchAll();
+foreach ($elevi as $e) {
+    echo '&lt;tr&gt;&lt;td&gt;' . htmlspecialchars($e['nume'], ENT_QUOTES, 'UTF-8') . '&lt;/td&gt;...';
+}
+
+// UPDATE — modifica.php
+$stmt = $pdo-&gt;prepare('UPDATE elevi SET nume=:nume, email=:email WHERE id=:id');
+$stmt-&gt;execute(['nume'=&gt;$nume, 'email'=&gt;$email, 'id'=&gt;$id]);
+
+// DELETE — sterge.php: DOAR prin POST (niciodată link GET!), cu id validat ca int
+$stmt = $pdo-&gt;prepare('DELETE FROM elevi WHERE id=:id');
+$stmt-&gt;execute(['id' =&gt; $id]);</pre>
+<div class="callout"><b>De ce prepared statements:</b> interogarea compilată are structură fixă, iar datele călătoresc separat ca parametri — un input de forma <code>' OR 1=1 --</code> devine text inert, nu cod SQL. Concatetarea <code>"SELECT ... WHERE id=$id"</code> din codul vulnerabil e exact VULN 1 din ghidul de securitate. Varianta procedurală <code>mysqli</code> (prepare/bind_param) funcționează la fel; PDO e preferat pentru portabilitate și excepții.</div>
+<h3>Sarcini practice</h3><label class="task"><input type="checkbox" class="task"> Creează baza p2341 (import p2341.sql) și rulează CRUD-ul elevi complet: conexiune.php, index.php, adauga.php, modifica.php, sterge.php.</label><label class="task"><input type="checkbox" class="task"> Testează injecția: caută cu ' OR 1=1 -- și demonstrează că prepared statement-ul nu returnează toate rândurile.</label><label class="task"><input type="checkbox" class="task"> Adaugă JOIN simplu (ex. elevi + clase) cu alias-uri și ORDER BY + LIMIT.</label>
+<div class="quizbox"><h3>Test de verificare — <span data-best="t6_quiz"></span></h3><div id="t6_quiz"></div></div></section><section class="topic" id="t7"><h2>7. Sesiuni și cookie-uri</h2><p><span class="tag hot">Autentificare</span> session_start, $_SESSION, setcookie, login/logout sigur. (Materiale: Sesiuni și Cookies; sesiune interactivă.)</p>
+<h3>Problema: HTTP nu ține minte nimic</h3>
+<p>Fiecare cerere HTTP e independentă („stateless"). Pentru login avem nevoie ca serverul să-și amintească <b>cine ești</b> între pagini. Două mecanisme:</p>
+<table><tr><th></th><th>Cookie</th><th>Sesiune</th></tr>
+<tr><td>Datele stau</td><td>în browser (client)</td><td>pe <b>server</b></td></tr>
+<tr><td>Browserul ține</td><td>valoarea însăși</td><td>doar identificatorul (SID, cookie-ul <code class="inl">PHPSESSID</code>)</td></tr>
+<tr><td>Capacitate / siguranță</td><td>mică (~4 KB), vizibilă/client-modificabilă → niciodată secrete</td><td>mare, ascunsă server-side → locul potrivit pentru login</td></tr>
+<tr><td>Expirare</td><td>o stabilești tu (poate fi persistent)</td><td>implicit la închiderea browserului / timeout server</td></tr></table>
+<h3>Sesiunea, pas cu pas</h3>
+<pre>&lt;?php
+session_start();   // OBLIGATORIU înainte de orice output (HTML sau echo)!
+
+$_SESSION['uid'] = 5;                 // datele se scriu pe server
+$_SESSION['rol'] = 'admin';
+
+// login reușit → regenerează ID-ul (anti session-fixation, VULN 4):
+session_regenerate_id(true);
+
+// pagina protejată:
+if (!isset($_SESSION['uid'])) {
+    header('Location: login.php'); exit;
+}
+// logout:
+$_SESSION = [];
+session_destroy();</pre>
+<h3>Cookie-uri</h3>
+<pre>setcookie('tema', 'inchis', [
+    'expires'  =&gt; time() + 30*24*3600,  // 30 de zile
+    'path'     =&gt; '/',
+    'secure'   =&gt; true,     // doar HTTPS
+    'httponly' =&gt; true,     // inaccesibil JavaScript (anti-XSS)
+    'samesite' =&gt; 'Lax',    // protecție CSRF de bază
+]);
+echo $_COOKIE['tema'] ?? '(nu e setat)';</pre>
+<div class="callout">Capcane: <code>session_start()</code> sau <code>setcookie()</code> <b>după</b> output → eroarea „headers already sent”. Cookie-ul șters = expirare în trecut. La login, nu uita <code>session_regenerate_id(true)</code> — ID-ul de dinainte de autentificare trebuie abandonat.</div>
+<h3>Sarcini practice</h3><label class="task"><input type="checkbox" class="task"> Implementează login/logout complet: formular, verificare user+password_hash, gardă pe pagini protejate, regenerate_id la login.</label><label class="task"><input type="checkbox" class="task"> Setează un cookie de preferințe (temă închis/deschis) cu httponly + samesite și citește-l la vizita următoare.</label><label class="task"><input type="checkbox" class="task"> Demonstrează diferența: date în sesiune vs date în cookie, cu var_dump pe ambele.</label>
+<div class="quizbox"><h3>Test de verificare — <span data-best="t7_quiz"></span></h3><div id="t7_quiz"></div></div></section><section class="topic" id="t8"><h2>8. Securitatea aplicațiilor Web</h2><p><span class="tag hot">Tema cu examene separate</span> CIA, OWASP, cele 6 vulnerabilități CatalogLab și remedierile lor. (Materiale: Securitatea aplicațiilor Web, Ghid practic de corectare a vulnerabilităților.)</p>
+<h3>Fundamente</h3>
+<p>Securitatea informației = triada <b>CIA</b>: <b>Confidențialitate</b> (doar cei autorizați văd datele — ex. SQLi care extrage tabela users), <b>Integritate</b> (datele nu se modifică neautorizat — ex. CSRF care schimbă emailul), <b>Disponibilitate</b> (serviciul rămâne accesibil — ex. upload fără limite → DoS). Cele trei întrebări ale oricărei aplicații: <b>autentificare</b> (cine ești), <b>autorizare</b> (ce ai voie), <b>audit</b> (ce ai făcut).</p>
+<div class="callout">Principiul nr. 1, din suportul de curs: <b>nu avea încredere în niciun input</b> — <code>$_GET, $_POST, $_COOKIE, $_FILES, $_SERVER</code>, headere. Validezi la intrare, escapezi la ieșire, privilegiu minim.</div>
+<h3>Cele 6 vulnerabilități din laboratorul CatalogLab (și remedierea fiecăreia)</h3>
+<table><tr><th>#</th><th>Vulnerabilitatea</th><th>Remedierea corectă</th></tr>
+<tr><td>1</td><td><b>SQL Injection</b> — inputul modifică structura interogării (<code class="inl">' OR 1=1 --</code>)</td><td>prepared statements PDO (<code class="inl">prepare + execute([...])</code>)</td></tr>
+<tr><td>2</td><td><b>Stored XSS</b> — datele salvate sunt interpretate ca HTML/JS la afișare</td><td>escaping la output: <code class="inl">htmlspecialchars($v, ENT_QUOTES, 'UTF-8')</code> peste tot; CSP ca strat suplimentar</td></tr>
+<tr><td>3</td><td><b>Parole în clar</b> — recuperabile direct din bază</td><td><code class="inl">password_hash($pw, PASSWORD_DEFAULT)</code> la înregistrare, <code class="inl">password_verify($pw, $hash)</code> la login</td></tr>
+<tr><td>4</td><td><b>Session fixation</b> — SID-ul cunoscut dinainte de login rămâne valabil</td><td><code class="inl">session_regenerate_id(true)</code> imediat după autentificare</td></tr>
+<tr><td>5</td><td><b>IDOR</b> — schimbi <code class="inl">?id=</code> și vezi datele altui cont</td><td>verifici proprietarul <b>pe server</b> la fiecare acces: <code class="inl">WHERE id=:id AND owner_id=:uid</code></td></tr>
+<tr><td>6</td><td><b>CSRF</b> — site rău intenționat declanșează acțiuni folosind sesiunea ta</td><td>token CSRF în sesiune + câmp hidden, verificat la fiecare POST cu <code class="inl">hash_equals</code></td></tr></table>
+<pre>// token CSRF — generare și verificare
+if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
+// în formular: &lt;input type="hidden" name="csrf" value="&lt;?= e($_SESSION['csrf']) ?&gt;"&gt;
+if (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
+    http_response_code(403); exit('CSRF');
+}
+// parole:
+$hash = password_hash($parola, PASSWORD_DEFAULT);
+if (password_verify($parolaTrimisa, $hashDinBD)) { /* login OK */ }</pre>
+<h3>Restul suprafeței de atac (pe scurt, dar la examen)</h3>
+<ul>
+<li><b>Upload nesigur:</b> extensie + nume generat + director în afara webroot-ului, fără drept de execuție.</li>
+<li><b>LFI / path traversal:</b> <code class="inl">include $_GET['pagina']</code> + <code class="inl">../</code> → whitelist de pagini, <code class="inl">basename()</code>.</li>
+<li><b>Erori afișate:</b> în producție <code class="inl">display_errors=Off</code>, erorile se <b>loghează</b>, utilizatorul vede mesaj generic.</li>
+<li><b>Headere:</b> CSP, X-Content-Type-Options, Strict-Transport-Security (HTTPS).</li>
+<li><b>Dependențe/framework:</b> actualizează librăriile; framework-urile mature încorporează multe protecții de mai sus.</li>
+</ul>
+<h3>Sarcini practice</h3><label class="task"><input type="checkbox" class="task"> Parcurge ghidul CatalogLab: pornește aplicația vulnerabilă, reproduce cele 6 vulnerabilități, aplică remedierile și reverifică funcționalitatea.</label><label class="task"><input type="checkbox" class="task"> Adaugă token CSRF pe toate formularele POST din proiectul tău și testează un POST fără token (trebuie 403).</label><label class="task"><input type="checkbox" class="task"> Schimbă stocarea parolelor pe password_hash și login-ul pe password_verify; regenerează sesiunea la login.</label>
+<div class="quizbox"><h3>Test de verificare — <span data-best="t8_quiz"></span></h3><div id="t8_quiz"></div></div></section>
+<section class="topic" id="final"><h2>Simulare de examen — 20 de întrebări mixte</h2>
+<p><span class="tag hot">Cronometru</span> <b id="timer">20:00</b> <button class="btn warn" onclick="startTimer()">Pornește cronometrul</button></p>
+<p class="muted">Răspunde la toate, apoi „Verifică testul”. Nota se calculează automat (corecte / 20 × 10). Țintă: minimum 16/20 înainte de examen.</p>
+<div class="quizbox"><div id="final"></div></div></section>
+<footer class="footer">Conținut reconstruit după materialele Moodle CIAB (cursul 69): Introducere în PHP, Instrucțiuni, Funcții, Fișiere și directoare, Formulare, Baze de date/PDO (Ghid_PDO_Elevi), Sesiuni și Cookies, Securitatea aplicațiilor Web + Ghid practic de corectare a vulnerabilităților.<br><button class="btn sec" data-reset>Resetează progresul</button></footer>
+</main></div><script>const QUIZ_DATA={"t1_quiz": [{"q": "Unde rulează codul PHP: în browser sau pe server?", "o": ["În browser, ca JavaScript-ul", "Pe server; browserul primește doar HTML-ul generat", "Într-un plugin de browser", "Pe ambele, sincronizat"], "a": 1, "e": "PHP e interpretat de server (Apache + interpretorul PHP). Browserul execută numai HTML/CSS/JS primit în răspuns."}, {"q": "Ce afișează: <code>$x = 5; echo $x * 2 . \" lei\";</code>", "o": ["5 lei", "10 lei", "52 lei", "Eroare"], "a": 1, "e": "* are prioritate mai mare decât . → (5*2) . \" lei\" = 10 lei."}, {"q": "Care comparație verifică valoare ȘI tip?", "o": ["==", "=", "===", "!="], "a": 2, "e": "=== este comparația strictă (identical). == compară doar valoarea, cu conversie de tip."}, {"q": "Ce afișează <code>echo \"a\" . 'b';</code>", "o": ["a.b", "ab", "a+b", "Eroare — ghilimele amestecate"], "a": 1, "e": "Operatorul . lipește șirurile indiferent de tipul ghilimelelor."}, {"q": "Care linie este corectă pentru o variabilă?", "o": ["nume = \"Ana\"", "$nume \"Ana\"", "$nume = \"Ana\";", "var nume = \"Ana\";"], "a": 2, "e": "Variabilele PHP încep cu $ și se termină cu ;"}, {"q": "Cum verifici rularea locală fără XAMPP?", "o": ["Deschizi fișierul .php direct în browser (file://)", "php -S localhost:8000 și deschizi http://localhost:8000", "Cu un editor de text, fără server", "doar pe hosting plătit"], "a": 1, "e": "php -S pornește serverul intern; fișierele deschise prin file:// nu trec prin interpretorul PHP."}], "t2_quiz": [{"q": "Ce afișează <code>for ($i=1; $i&lt;=3; $i++) echo $i.\" \";</code>", "o": ["0 1 2 3", "1 2 3", "123", "1 2"], "a": 1, "e": "$i pornește la 1, condiția $i&lt;=3 → iterațiile 1,2,3."}, {"q": "Câte ori rulează corpul unui do-while dacă condiția e falsă de la început?", "o": ["De 0 ori", "De 1 ori", "Infinit", "Eroare"], "a": 1, "e": "do-while execută corpul o dată, apoi verifică condiția."}, {"q": "Ce se întâmplă la switch fără break?", "o": [" sare la default", "continuă și în ramurile următoare (fall-through)", "se oprește tot programul", "nu compilează"], "a": 1, "e": "Fără break, execuția coboară în cazurile următoare până la primul break sau final."}, {"q": "Ce valoare are $k la a doua iterație în <code>foreach ([\"a\",\"b\"] as $k =&gt; $v) {}</code>", "o": ["\"a\"", "1", "\"b\"", "0"], "a": 1, "e": "Cheile implicite ale array-ului indexat sunt 0,1 — la iterația a doua $k=1, $v=\"b\"."}, {"q": "Diferența dintre break și continue:", "o": ["break oprește funcția", "continue iese din ciclu, break sare o iterație", "break iese din ciclu (și din switch); continue sare la iterația următoare", "sunt identice"], "a": 2, "e": "Ambele controlează ciclurile, dar cu efect diferit. break funcționează și în switch."}, {"q": "Ce afișează <code>$s=0; for($i=1;$i&lt;=4;$i++){ if($i==3) continue; $s+=$i; } echo $s;</code>", "o": ["10", "7", "6", "4"], "a": 1, "e": "Suma 1+2+4=7 (3 e sărit cu continue)."}], "t3_quiz": [{"q": "Ce returnează o funcție PHP fără instrucțiunea return?", "o": ["0", "\"\"", "null", "Eroare"], "a": 2, "e": "Implicit, funcția returnează null."}, {"q": "Cum accesezi în funcție o variabilă definită în afara ei?", "o": ["Automat, toate", "global $var; (sau $GLOBALS)", "prin echo", "nu se poate deloc"], "a": 1, "e": "Scope-ul local ascunde globalele; global le importă explicit."}, {"q": "Formula parametrului implicit: <code>function f($x = 10)</code> — ce se întâmplă la <code>f()</code>", "o": ["Eroare — lipsește argumentul", "$x primește 10", "$x primește null", "$x primește \"10\" string"], "a": 1, "e": "Valoarea implicită e folosită când argumentul nu e transmis."}, {"q": "La ce servește cuvântul use la closure?", "o": ["importă variabile externe în funcție", "definește tipul returnat", "activează strict_types", "marchează funcția statică"], "a": 0, "e": "use ($k) aduce variabile din scope-ul exterior în corpul funcției anonime."}, {"q": "Pentru un șir cu diacritice românești, ce folosești pentru lungime corectă?", "o": ["strlen()", "count()", "mb_strlen($s, 'UTF-8')", "wc()"], "a": 2, "e": "strlen numără octeți (diacriticele au 2 octeți); mb_strlen numără caractere Unicode."}, {"q": "Care afirmație e adevărată despre funcții?", "o": ["Funcția trebuie să afișeze mereu cu echo", "return oprește imediat funcția și întoarce valoarea apelantului", "echo întoarce valoarea funcției", "parametrii sunt întotdeauna globali"], "a": 1, "e": "return încheie execuția funcției și predă controlul + valoarea celui care a apelat-o."}], "t4_quiz": [{"q": "Ce face fopen($f,'w')?", "o": ["citește de la început", "suprascrie/creează și permite scrierea de la început", "adaugă la final", "eroare dacă fișierul există"], "a": 1, "e": "Modul w tronchează fișierul existent și îl creează pe cel nou dacă lipsește."}, {"q": "Ce înseamnă al treilea parametru true la mkdir($dir, 0775, true)?", "o": ["forțează suprascrierea", "creează recursiv și directorii părinți lipsă", "setează proprietarul root", "permite doar cifre"], "a": 1, "e": "true activează crearea recursivă a căii complete."}, {"q": "Ce întoarce scandir($dir)?", "o": ["un singur nume de fișier", "array cu toate intrările (inclusiv . și ..)", "numărul de fișiere", "true/false"], "a": 1, "e": "scandir returnează un array ordonat alfabetic cu intrările + '.' și '..'."}, {"q": "__DIR__ reprezintă:", "o": ["directorull curent de lucru al browserului", "calea absolută a directorului scriptului curent", "director rădăcină al serverului", "home-ul utilizatorului"], "a": 1, "e": "__DIR__ e calea reală a fișierului PHP — căile relative rămân sigure indiferent de cwd."}, {"q": "Primul pas corect la upload?", "o": ["move_uploaded_file direct", "verifici $_FILES['x']['error'] === UPLOAD_ERR_OK", "echo numele fișierului", "redenumesti în .php"], "a": 1, "e": "Fără verificarea codului de eroare riști fișiere parțiale sau injectate."}, {"q": "De ce generezi un nume nou la salvare (random_bytes)?", "o": ["pentru nume mai scurt", "evită coliziuni și nume malițioase/previzibile trimise de utilizator", "cerință de sintaxă PHP", "viteza serverului"], "a": 1, "e": "Numele utilizatorului poate conține căi, spații sau suprascrieri; numele generat e previzibil doar de server."}], "t5_quiz": [{"q": "Unde ajung datele unui formular cu method=\"get\"?", "o": ["în corpul cererii HTTP", "în URL, ca perechi cheie=valoare", "în cookie", "în fișier temporar"], "a": 1, "e": "GET atașează datele la URL — vizibile și partajabile, potrivite pentru căutare/filtre."}, {"q": "Ce face operatorul ?? în <code>$_POST['nume'] ?? ''</code>", "o": ["forțează trimiterea formularului", "returnează valoarea dacă există și nu e null, altfel ''", "concatenează șiruri", "calcaulează lungimea"], "a": 1, "e": "Null coalescing evită notice-ul de cheie inexistentă și dă valoare implicită sigură."}, {"q": "De ce validarea doar cu JavaScript/required nu e suficientă?", "o": ["JS e lent", "oricine poate trimite cererea fără browser, ignorând validarea client-side", "PHP nu citește câmpurile marcate required", "required consumă resurse"], "a": 1, "e": "Atacatorul trimite cererea direct (curl/script); doar validarea server-side contează."}, {"q": "La checkbox-uri multiple, numele corect pentru array în PHP este:", "o": ["name=\"taguri\"", "name=\"taguri[]\"", "name=\"taguri()\"", "name=\"taguri{}\" "], "a": 1, "e": "Sufixul [] face ca $_POST['taguri'] să fie array cu toate valorile bifate."}, {"q": "Care e scopul pattern-ului PRG?", "o": ["ascunde URL-ul", "refresh-ul paginii nu retrimite formularul (evită dublări)", "dublează datele pentru backup", "activează GET automat"], "a": 1, "e": "Redirect după POST previne retrimiterea accidentală la refresh și dublarea înregistrărilor."}, {"q": "Cum verifici un email primit din formular?", "o": ["strlen > 3", "filter_var($e, FILTER_VALIDATE_EMAIL)", "preg_match doar cifre", "compari cu 'test'"], "a": 1, "e": "FILTER_VALIDATE_EMAIL e validarea standard; separat limitezi lungimea și cureți cu trim() înainte."}], "t6_quiz": [{"q": "Ce previne un prepared statement?", "o": ["XSS-ul", "SQL Injection — datele nu pot modifica structura interogării", "CSRF-ul", "erorile de sintaxă HTML"], "a": 1, "e": "Parametrii sunt legați separat de SQL-ul compilat; inputul rămâne date, niciodată cod."}, {"q": "Ce face PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION?", "o": ["ascunde erorile", "transformă erorile DB în excepții tratabile (try/catch)", "activează tranzacțiile automat", "dublează viteza interogărilor"], "a": 1, "e": "Modele silențioase (FALSE) ascund bug-uri; excepțiile se prind și se loghează controlat."}, {"q": "fetchAll() cu FETCH_ASSOC returnează:", "o": ["obiecte PDOStatement", "array de array-uri cheie=coloană=>valoare", "un singur rând", "numărul de rânduri afectate"], "a": 1, "e": "Fiecare rând e un array asociativ; fetch() ia un rând, rowCount() numără afectatele."}, {"q": "De ce stergerea se face prin POST și nu prin link GET?", "o": ["GET e mai lent", "GET se poate declanșa accidental prin prefetch/crawler și nu are token CSRF", "POST nu poate șterge", "linkurile nu pot avea id"], "a": 1, "e": "Mutațiile prin GET sunt declanșabile de terți (CSRF) și de roboți; POST + token = intenție explicită."}, {"q": "Ce înseamnă charset=utf8mb4 în DSN?", "o": ["doar ASCII", "suport Unicode complet (inclusiv emoji) pentru baza MySQL", "criptare AES", "compresie pentru transfer"], "a": 1, "e": "utf8mb4 stochează corect caractere Unicode complete; utf8 vechi (mb3) le poate trunchia."}, {"q": "Cum afli ID-ul rândului tocmai inserat cu PDO?", "o": ["$pdo-&gt;query('SELECT LAST_ID')", "$pdo-&gt;lastInsertId()", "$_POST['id']", "rowCount()"], "a": 1, "e": "lastInsertId() returnează AUTO_INCREMENT-ul ultimului INSERT pe aceeași conexiune."}], "t7_quiz": [{"q": "Unde sunt stocate fizic datele $_SESSION?", "o": ["în cookie-ul browserului", "într-un fișier/mecanism pe server; browserul primește doar SID-ul", "în URL", "în baza de date, întotdeauna"], "a": 1, "e": "Sesiunea trăiește pe server; PHPSESSID din browser e doar cheia de acces."}, {"q": "Ce se întâmplă dacă apelezi session_start() după un echo?", "o": ["nimic, funcționează oricum", "eroare: headerele au fost deja trimise", "sesiunea pornește la refresh", "datele se pierd silențios"], "a": 1, "e": "session_start/setcookie trimit headere HTTP — după output apare „headers already sent\"."}, {"q": "De ce session_regenerate_id(true) la login?", "o": ["accelerează serverul", "împiedică session fixation: SID-ul vechi (posibil plantat de atacator) e abandonat", "dublează cookie-urile", "curăță baza de date"], "a": 1, "e": "E remedierea VULN 4 din ghid: identificatorul se schimbă exact în momentul autentificării."}, {"q": "Ce setează atributul httponly la cookie?", "o": ["doar HTTPS", "JavaScript nu poate citi cookie-ul (protecție anti-XSS theft)", "expirare nelimitată", "criptarea valorii"], "a": 1, "e": "httponly ține cookie-ul departe de document.cookie — un XSS nu-l mai poate fura direct."}, {"q": "Cum ștergi corect un cookie pe server?", "o": ["setcookie cu valoare goală și expirare în trecut", "unlink cookie", "$_COOKIE = null", "restart server"], "a": 0, "e": "Cookie-urile se șterg doar instruind browserul: expiră-l în trecut (și fi atent la același path)."}, {"q": "Care afirmație e corectă?", "o": ["secretele stau în cookie pentru că e criptat", "datele sensibile stau în sesiune (server-side); cookie-ul ține doar identificatori/preferințe", "cookie = sesiune, sunt același lucru", "sesiunea nu are nevoie de session_start pe paginile protejate"], "a": 1, "e": "Clientul poate vedea/modifica propriile cookie-uri; de aceea datele de încredere stau pe server."}], "t8_quiz": [{"q": "Un formular salvează un comentariu, iar la afișare rulează cod JavaScript din el. Ce vulnerabilitate e asta?", "o": ["CSRF", "Stored XSS", "SQL Injection", "IDOR"], "a": 1, "e": "Datele persistate sunt interpretate ca script la afișare = Stored XSS. Remediu: escaping la output."}, {"q": "Care e remedierea corectă pentru parole stocate în clar?", "o": ["base64_encode parola", "hash MD5 rapid", "password_hash + password_verify", "criptare reversibilă cu cheie în cod"], "a": 2, "e": "password_hash (bcrypt/argon) e lent intenționat și cu salt per parolă; verificarea se face cu password_verify."}, {"q": "Utilizatorul A schimbă ?id=5 în ?id=6 și vede datele lui B. Cum se numește și cum o previi?", "o": ["CSRF — cu token", "IDOR — verifici owner_id pe server la fiecare acces", "XSS — cu escaping", "SQLi — cu prepared statements"], "a": 1, "e": "Insecure Direct Object Reference: autorizarea se face obiect cu obiect, pe server, nu prin ascunderea linkului."}, {"q": "La ce folosește hash_equals la verificarea tokenului CSRF?", "o": ["compară rapid cu ==", "compară în timp constant, fără scurgeri prin timing", "dublează tokenul", "nu contează, merge și =="], "a": 1, "e": "hash_equals previne atacurile de timing asupra comparării secretelor."}, {"q": "Ce înseamnă CIA în securitate?", "o": ["Confidențialitate, Integritate, Disponibilitate", "Control, Identificare, Acces", "Criptare, Internet, Autentificare", "Cache, Indexare, Audit"], "a": 0, "e": "Triada clasică: confidențialitate (acces autorizat), integritate (nemodificat neautorizat), disponibilitate (serviciu accesibil)."}, {"q": "De ce session_regenerate_id(true) după login (argumentul true)?", "o": ["schimbă SID-ul și șterge sesiunea veche de pe server", "dublează durata sesiunii", "activează cookie-urile", "forțează HTTPS"], "a": 0, "e": "Parametrul true șterge datele vechi asociate SID-ului abandonat — fixează sesiunea nouă pe un identificator curat."}, {"q": "Care configurație e corectă pentru producție?", "o": ["display_errors=On pentru depanare live", "display_errors=Off + logare erori + mesaje generice către utilizator", "erori detaliate doar administratorilor prin URL", "fără loguri, mai rapid"], "a": 1, "e": "Detaliile de eroare ajută atacatorul (căi, SQL); le loghezi server-side, nu le afișezi."}, {"q": "Un link de ștergere GET /delete.php?id=3 e vulnerabil în primul rând la:", "o": ["XSS", "CSRF + declanșare accidentală (prefetch/crawler)", "SQLi sigur", "încetinire"], "a": 1, "e": "Mutațiile prin GET se execută la simpla vizită a unei pagini rău intenționate; corect: POST + token CSRF."}], "final": [{"q": "Unde rulează codul PHP: în browser sau pe server?", "o": ["În browser, ca JavaScript-ul", "Pe server; browserul primește doar HTML-ul generat", "Într-un plugin de browser", "Pe ambele, sincronizat"], "a": 1, "e": "PHP e interpretat de server (Apache + interpretorul PHP). Browserul execută numai HTML/CSS/JS primit în răspuns."}, {"q": "Ce afișează: <code>$x = 5; echo $x * 2 . \" lei\";</code>", "o": ["5 lei", "10 lei", "52 lei", "Eroare"], "a": 1, "e": "* are prioritate mai mare decât . → (5*2) . \" lei\" = 10 lei."}, {"q": "Ce afișează <code>for ($i=1; $i&lt;=3; $i++) echo $i.\" \";</code>", "o": ["0 1 2 3", "1 2 3", "123", "1 2"], "a": 1, "e": "$i pornește la 1, condiția $i&lt;=3 → iterațiile 1,2,3."}, {"q": "Câte ori rulează corpul unui do-while dacă condiția e falsă de la început?", "o": ["De 0 ori", "De 1 ori", "Infinit", "Eroare"], "a": 1, "e": "do-while execută corpul o dată, apoi verifică condiția."}, {"q": "Ce returnează o funcție PHP fără instrucțiunea return?", "o": ["0", "\"\"", "null", "Eroare"], "a": 2, "e": "Implicit, funcția returnează null."}, {"q": "Cum accesezi în funcție o variabilă definită în afara ei?", "o": ["Automat, toate", "global $var; (sau $GLOBALS)", "prin echo", "nu se poate deloc"], "a": 1, "e": "Scope-ul local ascunde globalele; global le importă explicit."}, {"q": "Ce face fopen($f,'w')?", "o": ["citește de la început", "suprascrie/creează și permite scrierea de la început", "adaugă la final", "eroare dacă fișierul există"], "a": 1, "e": "Modul w tronchează fișierul existent și îl creează pe cel nou dacă lipsește."}, {"q": "Ce înseamnă al treilea parametru true la mkdir($dir, 0775, true)?", "o": ["forțează suprascrierea", "creează recursiv și directorii părinți lipsă", "setează proprietarul root", "permite doar cifre"], "a": 1, "e": "true activează crearea recursivă a căii complete."}, {"q": "Unde ajung datele unui formular cu method=\"get\"?", "o": ["în corpul cererii HTTP", "în URL, ca perechi cheie=valoare", "în cookie", "în fișier temporar"], "a": 1, "e": "GET atașează datele la URL — vizibile și partajabile, potrivite pentru căutare/filtre."}, {"q": "Ce face operatorul ?? în <code>$_POST['nume'] ?? ''</code>", "o": ["forțează trimiterea formularului", "returnează valoarea dacă există și nu e null, altfel ''", "concatenează șiruri", "calcaulează lungimea"], "a": 1, "e": "Null coalescing evită notice-ul de cheie inexistentă și dă valoare implicită sigură."}, {"q": "Ce previne un prepared statement?", "o": ["XSS-ul", "SQL Injection — datele nu pot modifica structura interogării", "CSRF-ul", "erorile de sintaxă HTML"], "a": 1, "e": "Parametrii sunt legați separat de SQL-ul compilat; inputul rămâne date, niciodată cod."}, {"q": "Ce face PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION?", "o": ["ascunde erorile", "transformă erorile DB în excepții tratabile (try/catch)", "activează tranzacțiile automat", "dublează viteza interogărilor"], "a": 1, "e": "Modele silențioase (FALSE) ascund bug-uri; excepțiile se prind și se loghează controlat."}, {"q": "Unde sunt stocate fizic datele $_SESSION?", "o": ["în cookie-ul browserului", "într-un fișier/mecanism pe server; browserul primește doar SID-ul", "în URL", "în baza de date, întotdeauna"], "a": 1, "e": "Sesiunea trăiește pe server; PHPSESSID din browser e doar cheia de acces."}, {"q": "Ce se întâmplă dacă apelezi session_start() după un echo?", "o": ["nimic, funcționează oricum", "eroare: headerele au fost deja trimise", "sesiunea pornește la refresh", "datele se pierd silențios"], "a": 1, "e": "session_start/setcookie trimit headere HTTP — după output apare „headers already sent\"."}, {"q": "Un formular salvează un comentariu, iar la afișare rulează cod JavaScript din el. Ce vulnerabilitate e asta?", "o": ["CSRF", "Stored XSS", "SQL Injection", "IDOR"], "a": 1, "e": "Datele persistate sunt interpretate ca script la afișare = Stored XSS. Remediu: escaping la output."}, {"q": "Care e remedierea corectă pentru parole stocate în clar?", "o": ["base64_encode parola", "hash MD5 rapid", "password_hash + password_verify", "criptare reversibilă cu cheie în cod"], "a": 2, "e": "password_hash (bcrypt/argon) e lent intenționat și cu salt per parolă; verificarea se face cu password_verify."}, {"q": "fetchAll() cu FETCH_ASSOC returnează:", "o": ["obiecte PDOStatement", "array de array-uri cheie=coloană=>valoare", "un singur rând", "numărul de rânduri afectate"], "a": 1, "e": "Fiecare rând e un array asociativ; fetch() ia un rând, rowCount() numără afectatele."}, {"q": "Utilizatorul A schimbă ?id=5 în ?id=6 și vede datele lui B. Cum se numește și cum o previi?", "o": ["CSRF — cu token", "IDOR — verifici owner_id pe server la fiecare acces", "XSS — cu escaping", "SQLi — cu prepared statements"], "a": 1, "e": "Insecure Direct Object Reference: autorizarea se face obiect cu obiect, pe server, nu prin ascunderea linkului."}, {"q": "La checkbox-uri multiple, numele corect pentru array în PHP este:", "o": ["name=\"taguri\"", "name=\"taguri[]\"", "name=\"taguri()\"", "name=\"taguri{}\" "], "a": 1, "e": "Sufixul [] face ca $_POST['taguri'] să fie array cu toate valorile bifate."}, {"q": "Diferența dintre break și continue:", "o": ["break oprește funcția", "continue iese din ciclu, break sare o iterație", "break iese din ciclu (și din switch); continue sare la iterația următoare", "sunt identice"], "a": 2, "e": "Ambele controlează ciclurile, dar cu efect diferit. break funcționează și în switch."}]};
+const $=s=>document.querySelectorAll(s);
+const KEY='hub-v2';
+let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const tasks=[...document.querySelectorAll('input.task')]
+function updTasks(){let d=0;tasks.forEach((t,i)=>{d+=t.checked?1:0});const el=document.querySelector('[data-taskcount]');if(el)el.textContent=d+'/'+tasks.length;const b=document.querySelector('.bar i');if(b)b.style.width=(tasks.length?100*d/tasks.length:0)+'%';const o={};tasks.forEach((t,i)=>o['t'+i]=t.checked);saved.tasks=o;saved.best=saved.best||{};localStorage.setItem(KEY,JSON.stringify(saved))}
+tasks.forEach((t,i)=>{t.checked=!(!saved.tasks||!saved.tasks['t'+i]);t.addEventListener('change',updTasks)});
+document.querySelector('[data-reset]')?.addEventListener('click',()=>{if(confirm('Resetezi progresul și scorurile acestui site?')){localStorage.removeItem(KEY);location.reload()}});
+const search=document.querySelector('.search'); search?.addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('section.topic').forEach(s=>s.style.display=s.innerText.toLowerCase().includes(q)?'block':'none')});
+function renderQuiz(boxId,data){const box=document.getElementById(boxId);if(!box)return;box.innerHTML=data.map((it,i)=>{
+ const opts=it.o.map((o,j)=>`<label><input type="radio" name="${boxId}_${i}" value="${j}"> ${o}</label>`).join('');
+ return `<div class="q"><p><b>${i+1}.</b> ${it.q}</p>${opts}<div class="exp"><b class="c">Răspuns corect:</b> ${it.o[it.a]}<br>${it.e}</div></div>`}).join('')
+ +`<button class="btn" onclick="checkQuiz('${boxId}',QUIZ_DATA['${boxId}'])">Verifică testul</button> <span class="score" id="${boxId}_score"></span>`;}
+function checkQuiz(id,data){const box=document.getElementById(id);let ok=0;box.querySelectorAll('.q').forEach((qEl,i)=>{const sel=qEl.querySelector('input:checked');const good=sel&&+sel.value===data[i].a;qEl.classList.toggle('good',!!good);qEl.classList.toggle('badq',!good);qEl.classList.add('showexp');if(good)ok++});
+ const sc=document.getElementById(id+'_score');sc.textContent=`Scor: ${ok}/${data.length}`;saved.best=saved.best||{};saved.best[id]=Math.max(saved.best[id]||0,ok);localStorage.setItem(KEY,JSON.stringify(saved));paintScores();}
+function paintScores(){document.querySelectorAll('[data-best]').forEach(el=>{const b=(saved.best||{})[el.dataset.best];el.textContent=b?b+' ✓':''})}
+function startTimer(){if(window._tm)clearInterval(window._tm);let s=20*60;const el=document.getElementById('timer');const f=()=>{el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(s--<=0){clearInterval(window._tm);checkQuiz('final',QUIZ_DATA['final']);alert('Timpul a expirat — testul a fost verificat.')}};f();window._tm=setInterval(f,1000)}
+window.addEventListener('load',()=>{for(const k in QUIZ_DATA)renderQuiz(k,QUIZ_DATA[k]);updTasks();paintScores();document.querySelectorAll('section.topic').forEach(sec=>{const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+sec.id))}})},{rootMargin:'-30% 0px -60% 0px'});io.observe(sec)})});
+</script></body></html>
